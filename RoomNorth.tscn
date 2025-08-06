@@ -1,0 +1,331 @@
+[gd_scene load_steps=33 format=3 uid="uid://cpxj1txmgfddf"]
+
+[ext_resource type="Script" uid="uid://iqg6i1jbpjqq" path="res://RoomNorth.cs" id="1_4pmp3"]
+[ext_resource type="Texture2D" uid="uid://fnpdavhlwdyg" path="res://rooms/RoomNorth.png" id="2_4pmp3"]
+[ext_resource type="PackedScene" uid="uid://csx8tjexpc0ne" path="res://ClickableArea.tscn" id="3_t2pox"]
+[ext_resource type="PackedScene" uid="uid://chmwntomhqv4q" path="res://ScreenShake.tscn" id="3_vlf10"]
+[ext_resource type="Texture2D" uid="uid://c5jsnarninjem" path="res://rooms/RoomNorthDoorClosed.png" id="4_2krap"]
+[ext_resource type="Texture2D" uid="uid://cpsofwts4278h" path="res://rooms/RoomNorthBackgroundMoving.png" id="4_8jx6d"]
+[ext_resource type="Texture2D" uid="uid://chf3qk86c7nxk" path="res://rooms/RoomNorthBackgroundFinal.png" id="4_lv7ed"]
+[ext_resource type="Texture2D" uid="uid://cvfd4kt6ym4j" path="res://rooms/RoomNorthOutsideSpeaker.png" id="5_a1ndh"]
+[ext_resource type="Texture2D" uid="uid://b4upgwbq7dmhh" path="res://rooms/RoomNorthOutsideFrame.png" id="5_sidcs"]
+[ext_resource type="Texture2D" uid="uid://cng14st5h8qgw" path="res://rooms/RoomNorthStitchOpen.png" id="6_a1goa"]
+[ext_resource type="Texture2D" uid="uid://dino8w8am8vfj" path="res://rooms/RoomNorthWallBack.png" id="6_wq33j"]
+[ext_resource type="Texture2D" uid="uid://0tjl4ayx8cg0" path="res://rooms/RoomNorthWires.png" id="7_f8sb8"]
+[ext_resource type="Texture2D" uid="uid://cy4nc8d8mglbd" path="res://rooms/RoomNorthBrickWallLeft.png" id="7_sidcs"]
+[ext_resource type="Texture2D" uid="uid://dvim8n61n3mgn" path="res://rooms/RoomNorthStatusOff.png" id="7_wq33j"]
+[ext_resource type="Texture2D" uid="uid://cc6ta07gc7n4d" path="res://rooms/RoomNorthBrickWallRight.png" id="8_a1ndh"]
+[ext_resource type="Texture2D" uid="uid://qagg0i2b3bub" path="res://rooms/RoomNorthStatusOn.png" id="8_f8sb8"]
+[ext_resource type="Texture2D" uid="uid://cqiegg3x3xmww" path="res://rooms/RoomEastCrystal.png" id="9_f8sb8"]
+[ext_resource type="Texture2D" uid="uid://byjvthoi72eng" path="res://rooms/RoomNorthDoorOpen.png" id="11_815k4"]
+
+[sub_resource type="Animation" id="Animation_8jx6d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/BackgroundFinal:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(336, -904)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/BackgroundMoving:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(339, -699)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprites/BrickWallLeft:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(336, 371)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprites/BrickWallRight:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(336, 371)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprites/FrameCenter:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_dgce0"]
+resource_name = "dropFrame"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/FrameCenter:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.184318, 0.255789, 0.308451),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.174533, 0.139626, 0.174533]
+}
+
+[sub_resource type="Animation" id="Animation_lv7ed"]
+resource_name = "moveUp"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/BackgroundFinal:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.833333, 1.56667, 1.61968, 2.4, 2.45545, 3.16667, 3.24242, 3.83333, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 0.176777, 1),
+"update": 0,
+"values": [Vector2(336, -1115), Vector2(336, 888), Vector2(336, 888), Vector2(336, 988), Vector2(336, 988), Vector2(336, 1088), Vector2(336, 1088), Vector2(336, 1188), Vector2(336, 1188), Vector2(336, 1580)]
+}
+
+[sub_resource type="Animation" id="Animation_vlf10"]
+resource_name = "moveUpLoop"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/BackgroundMoving:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(339, -699), Vector2(339, 1194)]
+}
+
+[sub_resource type="Animation" id="Animation_sidcs"]
+resource_name = "openWall"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/BrickWallLeft:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(336, 371), Vector2(176, 371)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/BrickWallRight:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(336, 371), Vector2(496, 371)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vlf10"]
+_data = {
+&"RESET": SubResource("Animation_8jx6d"),
+&"dropFrame": SubResource("Animation_dgce0"),
+&"moveUp": SubResource("Animation_lv7ed"),
+&"moveUpLoop": SubResource("Animation_vlf10"),
+&"openWall": SubResource("Animation_sidcs")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sid7o"]
+size = Vector2(100, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wq33j"]
+size = Vector2(100, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f8sb8"]
+size = Vector2(520, 100)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wq33j"]
+radius = 43.1856
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1goa"]
+size = Vector2(88, 297)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2krap"]
+size = Vector2(150, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_815k4"]
+size = Vector2(108, 114)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sidcs"]
+size = Vector2(60, 64)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_4pmp3")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(360, 360)
+texture = ExtResource("2_4pmp3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_vlf10")
+}
+
+[node name="ScreenShake" parent="." instance=ExtResource("3_vlf10")]
+
+[node name="Areas" type="Node2D" parent="."]
+
+[node name="MoveLeft" parent="Areas" instance=ExtResource("3_t2pox")]
+
+[node name="Shape" parent="Areas/MoveLeft/Area" index="0"]
+position = Vector2(50, 360)
+shape = SubResource("RectangleShape2D_sid7o")
+
+[node name="MoveRight" parent="Areas" instance=ExtResource("3_t2pox")]
+
+[node name="Shape" parent="Areas/MoveRight/Area" index="0"]
+position = Vector2(670, 360)
+shape = SubResource("RectangleShape2D_wq33j")
+
+[node name="MoveDown" parent="Areas" instance=ExtResource("3_t2pox")]
+
+[node name="Shape" parent="Areas/MoveDown/Area" index="0"]
+position = Vector2(360, 670)
+shape = SubResource("RectangleShape2D_f8sb8")
+
+[node name="Door" parent="Areas" instance=ExtResource("3_t2pox")]
+
+[node name="Shape" parent="Areas/Door/Area" index="0"]
+position = Vector2(418, 353)
+shape = SubResource("CircleShape2D_wq33j")
+
+[node name="Stitch" parent="Areas" instance=ExtResource("3_t2pox")]
+
+[node name="Shape" parent="Areas/Stitch/Area" index="0"]
+position = Vector2(154, 309.5)
+shape = SubResource("RectangleShape2D_a1goa")
+
+[node name="DoorWindow" parent="Areas" instance=ExtResource("3_t2pox")]
+
+[node name="Shape" parent="Areas/DoorWindow/Area" index="0"]
+position = Vector2(338, 252.5)
+shape = SubResource("RectangleShape2D_2krap")
+
+[node name="ControlPanel" parent="Areas" instance=ExtResource("3_t2pox")]
+
+[node name="Shape" parent="Areas/ControlPanel/Area" index="0"]
+position = Vector2(554, 295)
+shape = SubResource("RectangleShape2D_815k4")
+
+[node name="Lock" parent="Areas" instance=ExtResource("3_t2pox")]
+
+[node name="Shape" parent="Areas/Lock/Area" index="0"]
+position = Vector2(338, 384)
+shape = SubResource("RectangleShape2D_sidcs")
+
+[node name="Sprites" type="Node2D" parent="."]
+
+[node name="OutsideSpeaker" type="Sprite2D" parent="Sprites"]
+z_index = -1
+position = Vector2(340, 186)
+texture = ExtResource("5_a1ndh")
+
+[node name="FrameCenter" type="Node2D" parent="Sprites"]
+position = Vector2(58, 174)
+
+[node name="OutsideFrame" type="Sprite2D" parent="Sprites/FrameCenter"]
+z_index = -1
+position = Vector2(267, 172)
+texture = ExtResource("5_sidcs")
+
+[node name="BackgroundMoving" type="Sprite2D" parent="Sprites"]
+z_index = -1
+position = Vector2(339, -699)
+texture = ExtResource("4_8jx6d")
+
+[node name="BackgroundFinal" type="Sprite2D" parent="Sprites"]
+z_index = -1
+position = Vector2(336, -904)
+texture = ExtResource("4_lv7ed")
+
+[node name="BrickWallRight" type="Sprite2D" parent="Sprites"]
+z_index = -1
+position = Vector2(336, 371)
+texture = ExtResource("8_a1ndh")
+
+[node name="BrickWallLeft" type="Sprite2D" parent="Sprites"]
+z_index = -1
+position = Vector2(336, 371)
+texture = ExtResource("7_sidcs")
+
+[node name="WallBack" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("6_wq33j")
+
+[node name="Wires" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("7_f8sb8")
+
+[node name="StitchOpen" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("6_a1goa")
+
+[node name="StatusOff" type="Sprite2D" parent="Sprites"]
+position = Vector2(344, 93)
+texture = ExtResource("7_wq33j")
+
+[node name="StatusOn" type="Sprite2D" parent="Sprites"]
+position = Vector2(344, 93)
+texture = ExtResource("8_f8sb8")
+
+[node name="Crystal" type="Sprite2D" parent="Sprites"]
+position = Vector2(562.5, 297)
+texture = ExtResource("9_f8sb8")
+
+[node name="DoorClosed" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("4_2krap")
+
+[node name="DoorOpen" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("11_815k4")
+
+[editable path="Areas/MoveLeft"]
+[editable path="Areas/MoveRight"]
+[editable path="Areas/MoveDown"]
+[editable path="Areas/Door"]
+[editable path="Areas/Stitch"]
+[editable path="Areas/DoorWindow"]
+[editable path="Areas/ControlPanel"]
+[editable path="Areas/Lock"]

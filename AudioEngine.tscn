@@ -1,0 +1,156 @@
+[gd_scene load_steps=34 format=3 uid="uid://c6rccm38616ug"]
+
+[ext_resource type="Script" uid="uid://dcht2aq2xs4qd" path="res://AudioEngine.cs" id="1_0k453"]
+[ext_resource type="AudioStream" uid="uid://dmqr2b6rsfihs" path="res://resources/sounds/whip_cc0.wav" id="2_ghxk3"]
+[ext_resource type="AudioStream" uid="uid://ckmpqt6h8c5ph" path="res://resources/sounds/fireplace.mp3" id="2_qhn1g"]
+[ext_resource type="AudioStream" uid="uid://dvccyrjlavixm" path="res://resources/sounds/thud2_attribution3.mp3" id="4_4fudr"]
+[ext_resource type="AudioStream" uid="uid://exjxoqhfgdl" path="res://resources/sounds/water_sampling+.mp3" id="5_c2g0r"]
+[ext_resource type="AudioStream" uid="uid://b3ysqloqh7v8v" path="res://resources/sounds/paperTear_cc0.mp3" id="6_xf8nr"]
+[ext_resource type="AudioStream" uid="uid://dh8ekrvxuvwc2" path="res://resources/sounds/drawerOpen_cc0.mp3" id="7_sl532"]
+[ext_resource type="AudioStream" uid="uid://cuiiqr16rgik8" path="res://resources/sounds/doorLocked_cc0.mp3" id="8_4wmqy"]
+[ext_resource type="AudioStream" uid="uid://d13lr30rcu8ye" path="res://resources/sounds/tvStatic_attribution4.mp3" id="9_8vqop"]
+[ext_resource type="AudioStream" uid="uid://dcm6ie6iydopg" path="res://resources/sounds/woodHit_attribution4.mp3" id="10_2itq3"]
+[ext_resource type="AudioStream" uid="uid://8w0j24hocngi" path="res://resources/sounds/boxOpen_cc0.mp3" id="11_845px"]
+[ext_resource type="AudioStream" uid="uid://bv4y4rqaudues" path="res://resources/sounds/clothPlace_cc0.mp3" id="12_0rk48"]
+[ext_resource type="AudioStream" uid="uid://ckfx8mwsbdxgg" path="res://resources/sounds/bulbSqueak_attribution4.mp3" id="13_txgwc"]
+[ext_resource type="AudioStream" uid="uid://cf6xih8xgh321" path="res://resources/sounds/antennaPlace_cc0.mp3" id="14_lqhfl"]
+[ext_resource type="AudioStream" uid="uid://c41e10kxg8wm6" path="res://resources/sounds/beep_cc0.mp3" id="15_4fudr"]
+[ext_resource type="AudioStream" uid="uid://bbv74fwh5fei1" path="res://resources/sounds/ladderClimb_cc0.mp3" id="16_mffin"]
+[ext_resource type="AudioStream" uid="uid://ok1fwf3b3scf" path="res://resources/sounds/safeLatched_cc0.mp3" id="17_btydc"]
+[ext_resource type="AudioStream" uid="uid://bbp6eniyylda" path="res://resources/sounds/safeUnlatch_attribution3.mp3" id="17_rkegq"]
+[ext_resource type="AudioStream" uid="uid://c7qmh8dslo7ok" path="res://resources/sounds/safeOpen_cc0.mp3" id="18_fkqd4"]
+[ext_resource type="AudioStream" uid="uid://u1duc5ja2xui" path="res://resources/sounds/background1_attribution4nc.mp3" id="19_t45ad"]
+[ext_resource type="AudioStream" uid="uid://ckwg83pydbeau" path="res://resources/sounds/elevatorMove.mp3" id="21_xokcg"]
+[ext_resource type="AudioStream" uid="uid://bdp53yg1d6i2v" path="res://resources/sounds/ding_cc0.mp3" id="22_731fb"]
+[ext_resource type="AudioStream" uid="uid://i3vl0wydbwqe" path="res://resources/sounds/doorOpen_attribution4.mp3" id="23_o7xt2"]
+[ext_resource type="AudioStream" uid="uid://cx0pm3d6tivft" path="res://resources/sounds/powerOn_attribution4.mp3" id="24_5mmpl"]
+[ext_resource type="AudioStream" uid="uid://r4brq14m50pl" path="res://resources/sounds/doorOpen2_cc0.mp3" id="24_nvjs8"]
+[ext_resource type="AudioStream" uid="uid://b034d4mlsajop" path="res://resources/sounds/fireStart_cc0.mp3" id="26_n8amb"]
+[ext_resource type="AudioStream" uid="uid://c878hkncn1hor" path="res://resources/sounds/doorScrape_attribution4.mp3" id="27_3xlkb"]
+[ext_resource type="AudioStream" uid="uid://b46tkphis0s6" path="res://resources/sounds/frameDrop_attribution4nc.mp3" id="28_3ihoc"]
+[ext_resource type="AudioStream" uid="uid://b0miks8m0l7wi" path="res://resources/sounds/birdsong_cc0.mp3" id="29_ycy02"]
+[ext_resource type="AudioStream" uid="uid://c3pb3va2xexiv" path="res://resources/sounds/transition_attribution4.mp3" id="30_vd4e7"]
+[ext_resource type="AudioStream" uid="uid://bfrthcvvjeyml" path="res://resources/sounds/hover.mp3" id="32_38qmw"]
+[ext_resource type="AudioStream" uid="uid://b4kcjgapxdtxj" path="res://resources/sounds/brickUnlock.mp3" id="32_mhcrs"]
+[ext_resource type="AudioStream" uid="uid://dnrieq72smmvu" path="res://resources/sounds/menuBackground.mp3" id="33_mhcrs"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_0k453")
+
+[node name="GainItem" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_ghxk3")
+volume_db = -10.0
+pitch_scale = 0.76
+
+[node name="FireCrackle" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_qhn1g")
+
+[node name="LadderThud" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_4fudr")
+volume_db = -4.0
+
+[node name="WaterPour" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_c2g0r")
+
+[node name="PaperTear" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_xf8nr")
+
+[node name="DrawerOpen" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_sl532")
+
+[node name="DoorLocked" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_4wmqy")
+
+[node name="TvStatic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_8vqop")
+volume_db = -8.0
+
+[node name="WoodHit" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_2itq3")
+
+[node name="BoxOpen" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_845px")
+
+[node name="ClothPlace" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_0rk48")
+
+[node name="BulbSqueak" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_txgwc")
+volume_db = -6.0
+
+[node name="AntennaPlace" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_lqhfl")
+
+[node name="Beep" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_4fudr")
+volume_db = -4.0
+
+[node name="LadderClimb" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_mffin")
+volume_db = -4.0
+
+[node name="SafeLatched" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_btydc")
+
+[node name="SafeUnlatch" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("17_rkegq")
+
+[node name="SafeOpen" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_fkqd4")
+
+[node name="RoomChange" type="AudioStreamPlayer" parent="."]
+
+[node name="Background1" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_t45ad")
+
+[node name="ElevatorMove" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("21_xokcg")
+
+[node name="Ding" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("22_731fb")
+pitch_scale = 1.21
+
+[node name="DoorOpen" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("23_o7xt2")
+pitch_scale = 1.21
+
+[node name="DoorOpen2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("24_nvjs8")
+pitch_scale = 0.76
+
+[node name="PowerOn" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("24_5mmpl")
+pitch_scale = 1.21
+
+[node name="FireStart" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("26_n8amb")
+pitch_scale = 1.21
+
+[node name="DoorScrape" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("27_3xlkb")
+pitch_scale = 1.21
+
+[node name="FrameDrop" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("28_3ihoc")
+pitch_scale = 1.21
+
+[node name="Birdsong" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("29_ycy02")
+pitch_scale = 1.21
+
+[node name="Transition" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("30_vd4e7")
+pitch_scale = 1.21
+
+[node name="Hover" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("32_38qmw")
+pitch_scale = 1.21
+
+[node name="BrickUnlock" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("32_mhcrs")
+pitch_scale = 1.21
+
+[node name="MenuBackground" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("33_mhcrs")
+volume_db = -24.0
+pitch_scale = 1.21

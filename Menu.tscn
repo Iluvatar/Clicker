@@ -1,0 +1,295 @@
+[gd_scene load_steps=6 format=3 uid="uid://coxicx5nr7to7"]
+
+[ext_resource type="Script" uid="uid://drpc5f2qqh5eo" path="res://Menu.cs" id="1_5yleq"]
+[ext_resource type="FontFile" uid="uid://dyexeqge30vpa" path="res://resources/gtw.ttf" id="1_uubjt"]
+
+[sub_resource type="Animation" id="Animation_ylpcl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CreditText:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1050)]
+}
+
+[sub_resource type="Animation" id="Animation_5yleq"]
+resource_name = "scrollUp"
+length = 60.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CreditText:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 60),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 1050), Vector2(0, -3740)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cx167"]
+_data = {
+&"RESET": SubResource("Animation_ylpcl"),
+&"scrollUp": SubResource("Animation_5yleq")
+}
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_5yleq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_cx167")
+}
+
+[node name="CreditText" type="Node2D" parent="."]
+position = Vector2(0, 1050)
+
+[node name="ImagesTitle" type="Label" parent="CreditText"]
+offset_left = 100.0
+offset_right = 620.0
+offset_bottom = 49.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.690196, 0.690196, 0.690196, 1)
+theme_override_constants/paragraph_spacing = 10
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 36
+text = "Images"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Images" type="Label" parent="CreditText"]
+offset_left = 100.0
+offset_top = 75.0
+offset_right = 620.0
+offset_bottom = 3600.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.690196, 0.690196, 0.690196, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 18
+text = "Green Leafed Tree by vee terzy
+https://www.pexels.com/photo/green-leafed-tree-38136/
+License: Pexels License"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SoundsTitle" type="Label" parent="CreditText"]
+offset_left = 100.0
+offset_top = 242.0
+offset_right = 620.0
+offset_bottom = 291.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.690196, 0.690196, 0.690196, 1)
+theme_override_constants/paragraph_spacing = 10
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 36
+text = "Sounds"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Sounds" type="Label" parent="CreditText"]
+offset_left = 100.0
+offset_top = 317.0
+offset_right = 620.0
+offset_bottom = 3842.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.690196, 0.690196, 0.690196, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 18
+text = "Fireplace with crackling sounds 2 min by RonKoster2023
+https://pixabay.com/sound-effects/fireplace-with-crackling-sounds-2-min-rk-178392/
+License: Pixabay Content Licence
+
+Water Pouring.wav by ssaada1
+https://freesound.org/s/83778/
+License: Sampling+
+
+door heavy office wood with metal handle close 3 times thud with rattle.flac by kyles
+https://freesound.org/s/453960/
+License: Creative Commons 0
+
+Small Whip 11 by Geoff-Bremner-Audio
+https://freesound.org/s/735614/
+License: Creative Commons 0
+
+Paper Ripping by EminYILDIRIM
+https://freesound.org/s/535361/
+License: Creative Commons 0
+
+Object_Drawer_Wood_Open.wav by Nox_Sound
+https://freesound.org/s/486081/
+License: Creative Commons 0
+
+Door Locked by BenjaminNelan
+https://freesound.org/s/321087/
+License: Creative Commons 0
+
+tv_static_from wtic_in_1957.wav by joedeshon
+https://freesound.org/s/78074/
+License: Attribution 4.0
+
+Hit on wood - 2 by Aiwha
+https://freesound.org/s/190020/
+License: Attribution 4.0
+
+Mechanical switch (latch) 01 by xkeril
+https://freesound.org/s/815492/
+License: Creative Commons 0
+
+Canvas Dropcloth Snap 1 by zembacraftworks
+https://freesound.org/s/428337/
+License: Creative Commons 0
+
+Twang_10.wav by deleted_user_2104797
+https://freesound.org/s/148977/
+License: Creative Commons 0
+
+Sci Fi button beep by peepholecircus
+https://freesound.org/s/196979/
+License: Creative Commons 0
+
+Opening and Slamming  Drawers and a Safe in a Chamber by Filmbrute
+https://freesound.org/s/231546/
+License: Attribution 3.0
+
+up squeaky stairs.wav by ghaelen
+https://freesound.org/s/336389/
+License: Creative Commons 0
+
+Rattling door by alegemaate
+https://freesound.org/s/364682/
+License: Creative Commons 0
+
+SafeCodeOpen_01.wav by fastson
+https://freesound.org/s/399120/
+License: Attribution 3.0
+
+Slow Synth Background 1 by Speedenza
+https://freesound.org/s/203922/
+License: Attribution NonCommercial 4.0
+
+Hungarian train ride by freesound_comunity
+https://pixabay.com/sound-effects/hungarian-train-ride-59446/
+License: Pixabay Content Licence
+
+elevator_motor.wav by pempi
+https://freesound.org/s/33873/
+License: Attribution 4.0
+
+bell ding 2.wav by 5ro4
+https://freesound.org/s/611112/
+License: Creative Commons 0
+
+Porte open close.wav by Slanesh
+https://freesound.org/s/31768/
+License: Attribution 4.0
+
+dorm door opening.wav by pagancow
+https://freesound.org/s/15419/
+License: Creative Commons 0
+
+Sci-fi Explosion Build-Up by michalwa2003
+https://freesound.org/s/395433/
+License: Attribution 4.0
+
+Bonfire Being Lit by samararaine
+https://freesound.org/s/186374/
+License: Creative Commons 0
+
+Door - Stone - Large - 001.wav by DWOBoyle
+https://freesound.org/s/474178/
+License: Attribution 4.0
+
+thump1 by theshaggyfreak
+https://freesound.org/s/274934/
+License: Attribution NonCommercial 4.0
+
+Dawn Chorus Birdsong by squashy555
+https://freesound.org/s/573080/
+License: Creative Commons 0
+
+large stone rubs grinds on stone by Garuda1982
+https://freesound.org/s/560304/
+License: Attribution 4.0
+
+Additional sounds from Sonniss
+"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 720.0
+offset_bottom = 100.0
+color = Color(0, 0, 0, 1)
+
+[node name="NewGame" type="Label" parent="."]
+offset_left = 466.0
+offset_top = 337.0
+offset_right = 605.0
+offset_bottom = 375.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.690196, 0.690196, 0.690196, 1)
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 28
+text = "New Game"
+
+[node name="Credits" type="Label" parent="."]
+offset_left = 483.0
+offset_top = 395.0
+offset_right = 605.0
+offset_bottom = 433.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.690196, 0.690196, 0.690196, 1)
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 28
+text = "Credits"
+
+[node name="Quit" type="Label" parent="."]
+offset_left = 483.0
+offset_top = 453.0
+offset_right = 605.0
+offset_bottom = 491.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.690196, 0.690196, 0.690196, 1)
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 28
+text = "Quit"
+horizontal_alignment = 2
+
+[node name="Title" type="Label" parent="."]
+offset_right = 720.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(0.784314, 0.784314, 0.784314, 1)
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 64
+text = "Room Escape"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Label" parent="."]
+visible = false
+offset_left = 533.0
+offset_top = 31.0
+offset_right = 602.0
+offset_bottom = 69.0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.690196, 0.690196, 0.690196, 1)
+theme_override_fonts/font = ExtResource("1_uubjt")
+theme_override_font_sizes/font_size = 28
+text = "Back"

@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://kah28ibyyenu"]
+
+[ext_resource type="Script" uid="uid://j1a2hqhg1alg" path="res://Inventory.cs" id="1_3n7vm"]
+[ext_resource type="FontFile" uid="uid://dyexeqge30vpa" path="res://resources/gtw.ttf" id="2_ki15f"]
+
+[node name="Node2D" type="Node2D"]
+z_index = 1
+script = ExtResource("1_3n7vm")
+
+[node name="Message" type="Label" parent="."]
+offset_left = 210.0
+offset_top = 740.0
+offset_right = 510.0
+offset_bottom = 778.0
+theme_override_colors/font_color = Color(0.784314, 0.784314, 0.784314, 1)
+theme_override_fonts/font = ExtResource("2_ki15f")
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="Message"]
+wait_time = 3.0
+one_shot = true
+
+[node name="Items" type="Node2D" parent="."]

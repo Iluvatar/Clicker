@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://rxp1e1cwl525"]
+
+[ext_resource type="Script" uid="uid://cj5gn7rhtpr4m" path="res://Item.cs" id="1_bp1wp"]
+[ext_resource type="Texture2D" uid="uid://bdwmp7trkhuao" path="res://inventory_items/InventoryItems.png" id="2_6m5p0"]
+[ext_resource type="PackedScene" uid="uid://csx8tjexpc0ne" path="res://ClickableArea.tscn" id="2_ph0dh"]
+[ext_resource type="FontFile" uid="uid://dyexeqge30vpa" path="res://resources/gtw.ttf" id="4_k68pu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k68pu"]
+resource_local_to_scene = true
+atlas = ExtResource("2_6m5p0")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k68pu"]
+size = Vector2(80, 80)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_bp1wp")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -95.0
+offset_top = 52.0
+offset_right = 96.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.691357, 0.691357, 0.691357, 1)
+theme_override_fonts/font = ExtResource("4_k68pu")
+theme_override_font_sizes/font_size = 28
+text = "Green cloth"
+horizontal_alignment = 1
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_k68pu")
+
+[node name="Hitbox" parent="." instance=ExtResource("2_ph0dh")]
+
+[node name="Shape" parent="Hitbox/Area" index="0"]
+shape = SubResource("RectangleShape2D_k68pu")
+
+[node name="Border" type="ReferenceRect" parent="."]
+z_index = 1
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+border_color = Color(0.690196, 0.690196, 0.690196, 1)
+editor_only = false
+
+[editable path="Hitbox"]

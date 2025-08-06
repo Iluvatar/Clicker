@@ -1,0 +1,32 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Clicker"
+run/main_scene="uid://o5hvorog520u"
+config/features=PackedStringArray("4.4", "C#", "Forward Plus")
+config/icon="uid://sfedif820los"
+config/macos_native_icon="uid://sfedif820los"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=950
+window/stretch/mode="viewport"
+
+[dotnet]
+
+project/assembly_name="Clicker"
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)

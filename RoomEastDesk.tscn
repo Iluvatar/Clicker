@@ -1,0 +1,179 @@
+[gd_scene load_steps=21 format=3 uid="uid://dd75bd25m5bac"]
+
+[ext_resource type="Script" uid="uid://2u5mq6f27eup" path="res://RoomEastDesk.cs" id="1_vw0x4"]
+[ext_resource type="Texture2D" uid="uid://cadxkbdod1myu" path="res://rooms/RoomEastDesk.png" id="2_74hh3"]
+[ext_resource type="PackedScene" uid="uid://csx8tjexpc0ne" path="res://ClickableArea.tscn" id="3_1cn1m"]
+[ext_resource type="Texture2D" uid="uid://c4kwkdfnpse20" path="res://rooms/RoomEastDeskDeskBack.png" id="3_hpmta"]
+[ext_resource type="Texture2D" uid="uid://vaoxe58tvxea" path="res://rooms/RoomEastDeskDrawer.png" id="4_1cn1m"]
+[ext_resource type="Texture2D" uid="uid://bp6kcp52ysmhb" path="res://rooms/RoomEastDeskDeskFront.png" id="4_5malq"]
+[ext_resource type="Texture2D" uid="uid://dmklmgel0twvv" path="res://rooms/RoomEastDeskKnife.png" id="6_u6nb6"]
+[ext_resource type="Texture2D" uid="uid://bexanvu87bfot" path="res://rooms/RoomEastDeskKey.png" id="7_4dg4u"]
+[ext_resource type="Texture2D" uid="uid://dniywud8qxg16" path="res://rooms/RoomEastDeskBulb.png" id="8_wqxje"]
+[ext_resource type="Texture2D" uid="uid://ckalojehxm4h1" path="res://rooms/RoomEastDeskLamp.png" id="9_u6nb6"]
+
+[sub_resource type="Animation" id="Animation_4dg4u"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Drawer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(478, 379)]
+}
+
+[sub_resource type="Animation" id="Animation_1cn1m"]
+resource_name = "closeDrawer"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Drawer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(303, 480), Vector2(478, 379)]
+}
+
+[sub_resource type="Animation" id="Animation_5malq"]
+resource_name = "openDrawer"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Drawer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(478, 379), Vector2(303, 480)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4dg4u"]
+_data = {
+&"RESET": SubResource("Animation_4dg4u"),
+&"closeDrawer": SubResource("Animation_1cn1m"),
+&"openDrawer": SubResource("Animation_5malq")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1cn1m"]
+size = Vector2(720, 60)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_4dg4u"]
+points = PackedVector2Array(149, 285, 599, 410, 595, 590, 149, 465)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_1cn1m"]
+points = PackedVector2Array(408, 514, 407, 655, 286, 655, 0, 573, 0, 399)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4dg4u"]
+radius = 40.1754
+height = 192.48
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yp07m"]
+radius = 60.0083
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u6nb6"]
+radius = 35.7601
+height = 175.484
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_vw0x4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_4dg4u")
+}
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(360, 360)
+texture = ExtResource("2_74hh3")
+
+[node name="Areas" type="Node2D" parent="."]
+
+[node name="MoveBack" parent="Areas" instance=ExtResource("3_1cn1m")]
+
+[node name="Shape" parent="Areas/MoveBack/Area" index="0"]
+position = Vector2(360, 690)
+shape = SubResource("RectangleShape2D_1cn1m")
+
+[node name="ClosedDrawer" parent="Areas" instance=ExtResource("3_1cn1m")]
+z_index = 1
+
+[node name="Shape" parent="Areas/ClosedDrawer/Area" index="0"]
+shape = SubResource("ConvexPolygonShape2D_4dg4u")
+
+[node name="OpenDrawer" parent="Areas" instance=ExtResource("3_1cn1m")]
+z_index = 1
+
+[node name="Shape" parent="Areas/OpenDrawer/Area" index="0"]
+shape = SubResource("ConvexPolygonShape2D_1cn1m")
+
+[node name="Key" parent="Areas" instance=ExtResource("3_1cn1m")]
+
+[node name="Shape" parent="Areas/Key/Area" index="0"]
+z_index = 1
+position = Vector2(339, 169)
+rotation = 1.3439
+shape = SubResource("CapsuleShape2D_4dg4u")
+
+[node name="Bulb" parent="Areas" instance=ExtResource("3_1cn1m")]
+position = Vector2(360, 360)
+
+[node name="Shape" parent="Areas/Bulb/Area" index="0"]
+z_index = 1
+position = Vector2(136, -300)
+shape = SubResource("CircleShape2D_yp07m")
+
+[node name="Knife" parent="Areas" instance=ExtResource("3_1cn1m")]
+
+[node name="Shape" parent="Areas/Knife/Area" index="0"]
+z_index = 1
+position = Vector2(356, 433)
+rotation = -0.802851
+shape = SubResource("CapsuleShape2D_u6nb6")
+
+[node name="Sprites" type="Node2D" parent="."]
+
+[node name="DeskBack" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("3_hpmta")
+
+[node name="Drawer" type="Sprite2D" parent="Sprites"]
+position = Vector2(478, 379)
+texture = ExtResource("4_1cn1m")
+
+[node name="Knife" type="Sprite2D" parent="Sprites/Drawer"]
+position = Vector2(51, -29)
+texture = ExtResource("6_u6nb6")
+
+[node name="DeskFront" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("4_5malq")
+
+[node name="Key" type="Sprite2D" parent="Sprites"]
+position = Vector2(336, 172)
+texture = ExtResource("7_4dg4u")
+
+[node name="Bulb" type="Sprite2D" parent="Sprites"]
+position = Vector2(496, 61)
+texture = ExtResource("8_wqxje")
+
+[node name="Lamp" type="Sprite2D" parent="Sprites"]
+position = Vector2(600, 136)
+texture = ExtResource("9_u6nb6")
+
+[editable path="Areas/MoveBack"]
+[editable path="Areas/ClosedDrawer"]
+[editable path="Areas/OpenDrawer"]
+[editable path="Areas/Key"]
+[editable path="Areas/Bulb"]
+[editable path="Areas/Knife"]

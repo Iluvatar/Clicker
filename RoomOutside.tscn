@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://dfy0sn4vfgbuf"]
+
+[ext_resource type="Texture2D" uid="uid://cr5q4dy0sx7h2" path="res://rooms/RoomOutside.png" id="1_218sw"]
+[ext_resource type="Script" uid="uid://c8u4dutenua4d" path="res://RoomOutside.cs" id="1_drfqt"]
+[ext_resource type="PackedScene" uid="uid://csx8tjexpc0ne" path="res://ClickableArea.tscn" id="2_elysc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drfqt"]
+size = Vector2(720, 100)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_drfqt")
+
+[node name="RoomOutside" type="Sprite2D" parent="."]
+position = Vector2(360, 360)
+texture = ExtResource("1_218sw")
+
+[node name="Areas" type="Node2D" parent="."]
+
+[node name="MoveBack" parent="Areas" instance=ExtResource("2_elysc")]
+
+[node name="Shape" parent="Areas/MoveBack/Area" index="0"]
+position = Vector2(360, 670)
+shape = SubResource("RectangleShape2D_drfqt")
+
+[editable path="Areas/MoveBack"]

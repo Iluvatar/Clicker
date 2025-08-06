@@ -1,0 +1,360 @@
+[gd_scene load_steps=38 format=3 uid="uid://djxogapdkqc3j"]
+
+[ext_resource type="Script" uid="uid://dgsap7jp8tddc" path="res://RoomEastSafe.cs" id="1_is5oo"]
+[ext_resource type="Texture2D" uid="uid://dbithn5ja8jx4" path="res://rooms/RoomEastSafe.png" id="2_hwlev"]
+[ext_resource type="Texture2D" uid="uid://cmx6xfsyqf4rm" path="res://resources/numbers_large.png" id="3_j3gch"]
+[ext_resource type="PackedScene" uid="uid://csx8tjexpc0ne" path="res://ClickableArea.tscn" id="3_mt8mj"]
+[ext_resource type="Texture2D" uid="uid://bdyda85m8q8w5" path="res://rooms/RoomEastSafeBannerBar.png" id="4_o4u4c"]
+[ext_resource type="Texture2D" uid="uid://chfupr6ofeudw" path="res://rooms/RoomEastSafeBannerBarHolder.png" id="5_5g5vd"]
+[ext_resource type="Texture2D" uid="uid://cyx4a4dhemwc2" path="res://rooms/RoomEastSafeHandle.png" id="5_d11yc"]
+[ext_resource type="Texture2D" uid="uid://bkdm0mv0imcjh" path="res://rooms/RoomEastSafeDoorClosed.png" id="6_2iq86"]
+[ext_resource type="Texture2D" uid="uid://ck01046gbsphr" path="res://rooms/RoomEastSafeCrystal.png" id="6_5g5vd"]
+[ext_resource type="Texture2D" uid="uid://cmftrp2ivyspr" path="res://rooms/RoomEastSafeDoorOpen.png" id="7_1sx7e"]
+
+[sub_resource type="Animation" id="Animation_3k35j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Handle:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites/Crystal:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(379, 385)]
+}
+
+[sub_resource type="Animation" id="Animation_wpo51"]
+resource_name = "crystalHover"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Crystal:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(379, 385), Vector2(379, 406)]
+}
+
+[sub_resource type="Animation" id="Animation_d11yc"]
+resource_name = "rotate_handle"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Handle:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -1.5708]
+}
+
+[sub_resource type="Animation" id="Animation_o4u4c"]
+resource_name = "wrongCode"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites/Handle:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.100206, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.0872665, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2iq86"]
+_data = {
+&"RESET": SubResource("Animation_3k35j"),
+&"crystalHover": SubResource("Animation_wpo51"),
+&"rotateHandle": SubResource("Animation_d11yc"),
+&"wrongCode": SubResource("Animation_o4u4c")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d11yc"]
+size = Vector2(720, 100)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_d11yc"]
+resource_local_to_scene = true
+points = PackedVector2Array(-0.5, -19, 17.5, 11, -21.5, 11)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_mt8mj"]
+points = PackedVector2Array(-3.5, -18, 13.5, 11, -23.5, 11)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_3k35j"]
+points = PackedVector2Array(-0.5, -18, 16.5, 11, -20.5, 11)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_2iq86"]
+points = PackedVector2Array(-2.5, -18, 14.5, 11, -22.5, 11)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_1sx7e"]
+points = PackedVector2Array(0, 17, -18, -11, 19, -11)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_o4u4c"]
+points = PackedVector2Array(-1, 18, -19, -11, 17, -11)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_5g5vd"]
+points = PackedVector2Array(0, 18, -18, -11, 19, -11)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_wpo51"]
+points = PackedVector2Array(-1, 18, -20, -11, 18, -11)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_5vdwi"]
+points = PackedVector2Array(1, -53, 20, 1, 1, 56, -20, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5g5vd"]
+size = Vector2(73, 151)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mt8mj"]
+atlas = ExtResource("3_j3gch")
+region = Rect2(0, 0, 42, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d11yc"]
+atlas = ExtResource("3_j3gch")
+region = Rect2(42, 0, 42, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3k35j"]
+atlas = ExtResource("3_j3gch")
+region = Rect2(84, 0, 42, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2iq86"]
+atlas = ExtResource("3_j3gch")
+region = Rect2(126, 0, 42, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1sx7e"]
+atlas = ExtResource("3_j3gch")
+region = Rect2(168, 0, 42, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o4u4c"]
+atlas = ExtResource("3_j3gch")
+region = Rect2(210, 0, 42, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5g5vd"]
+atlas = ExtResource("3_j3gch")
+region = Rect2(252, 0, 42, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpo51"]
+atlas = ExtResource("3_j3gch")
+region = Rect2(294, 0, 42, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vdwi"]
+atlas = ExtResource("3_j3gch")
+region = Rect2(336, 0, 42, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mxct"]
+atlas = ExtResource("3_j3gch")
+region = Rect2(378, 0, 42, 70)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ot1u0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mt8mj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d11yc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3k35j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2iq86")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1sx7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o4u4c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5g5vd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpo51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vdwi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mxct")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_is5oo")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(360, 360)
+texture = ExtResource("2_hwlev")
+
+[node name="HandleAnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_2iq86")
+}
+
+[node name="CrystalAnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_2iq86")
+}
+
+[node name="Areas" type="Node2D" parent="."]
+
+[node name="MoveDown" parent="Areas" instance=ExtResource("3_mt8mj")]
+
+[node name="Shape" parent="Areas/MoveDown/Area" index="0"]
+position = Vector2(360, 670)
+shape = SubResource("RectangleShape2D_d11yc")
+
+[node name="Buttons" type="Node2D" parent="Areas"]
+
+[node name="IncDigit1" parent="Areas/Buttons" instance=ExtResource("3_mt8mj")]
+position = Vector2(0, 52)
+
+[node name="Shape" parent="Areas/Buttons/IncDigit1/Area" index="0"]
+position = Vector2(265.5, 293)
+shape = SubResource("ConvexPolygonShape2D_d11yc")
+
+[node name="IncDigit2" parent="Areas/Buttons" instance=ExtResource("3_mt8mj")]
+position = Vector2(0, 52)
+
+[node name="Shape" parent="Areas/Buttons/IncDigit2/Area" index="0"]
+position = Vector2(321.5, 293)
+shape = SubResource("ConvexPolygonShape2D_mt8mj")
+
+[node name="IncDigit3" parent="Areas/Buttons" instance=ExtResource("3_mt8mj")]
+position = Vector2(0, 52)
+
+[node name="Shape" parent="Areas/Buttons/IncDigit3/Area" index="0"]
+position = Vector2(370.5, 293)
+shape = SubResource("ConvexPolygonShape2D_3k35j")
+
+[node name="IncDigit4" parent="Areas/Buttons" instance=ExtResource("3_mt8mj")]
+position = Vector2(0, 52)
+
+[node name="Shape" parent="Areas/Buttons/IncDigit4/Area" index="0"]
+position = Vector2(425.5, 293)
+shape = SubResource("ConvexPolygonShape2D_2iq86")
+
+[node name="DecDigit1" parent="Areas/Buttons" instance=ExtResource("3_mt8mj")]
+position = Vector2(0, 52)
+
+[node name="Shape" parent="Areas/Buttons/DecDigit1/Area" index="0"]
+position = Vector2(264, 398)
+shape = SubResource("ConvexPolygonShape2D_1sx7e")
+
+[node name="DecDigit2" parent="Areas/Buttons" instance=ExtResource("3_mt8mj")]
+position = Vector2(0, 52)
+
+[node name="Shape" parent="Areas/Buttons/DecDigit2/Area" index="0"]
+position = Vector2(318, 398)
+shape = SubResource("ConvexPolygonShape2D_o4u4c")
+
+[node name="DecDigit3" parent="Areas/Buttons" instance=ExtResource("3_mt8mj")]
+position = Vector2(0, 52)
+
+[node name="Shape" parent="Areas/Buttons/DecDigit3/Area" index="0"]
+position = Vector2(369, 398)
+shape = SubResource("ConvexPolygonShape2D_5g5vd")
+
+[node name="DecDigit4" parent="Areas/Buttons" instance=ExtResource("3_mt8mj")]
+position = Vector2(0, 52)
+
+[node name="Shape" parent="Areas/Buttons/DecDigit4/Area" index="0"]
+position = Vector2(423, 398)
+shape = SubResource("ConvexPolygonShape2D_wpo51")
+
+[node name="Handle" parent="Areas" instance=ExtResource("3_mt8mj")]
+position = Vector2(0, 52)
+
+[node name="Shape" parent="Areas/Handle/Area" index="0"]
+position = Vector2(507, 338)
+shape = SubResource("ConvexPolygonShape2D_5vdwi")
+
+[node name="Crystal" parent="Areas" instance=ExtResource("3_mt8mj")]
+
+[node name="Shape" parent="Areas/Crystal/Area" index="0"]
+position = Vector2(379.5, 395.5)
+shape = SubResource("RectangleShape2D_5g5vd")
+
+[node name="Sprites" type="Node2D" parent="."]
+
+[node name="BannerBar" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 127)
+texture = ExtResource("4_o4u4c")
+
+[node name="BannerBarHolder" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 128)
+texture = ExtResource("5_5g5vd")
+
+[node name="Crystal" type="Sprite2D" parent="Sprites"]
+position = Vector2(379, 385)
+texture = ExtResource("6_5g5vd")
+
+[node name="DoorClosed" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("6_2iq86")
+
+[node name="DoorOpen" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("7_1sx7e")
+
+[node name="Digits" type="Node2D" parent="Sprites"]
+
+[node name="Digit1" type="AnimatedSprite2D" parent="Sprites/Digits"]
+position = Vector2(264, 398)
+sprite_frames = SubResource("SpriteFrames_ot1u0")
+
+[node name="Digit2" type="AnimatedSprite2D" parent="Sprites/Digits"]
+position = Vector2(317, 398)
+sprite_frames = SubResource("SpriteFrames_ot1u0")
+
+[node name="Digit3" type="AnimatedSprite2D" parent="Sprites/Digits"]
+position = Vector2(369, 398)
+sprite_frames = SubResource("SpriteFrames_ot1u0")
+
+[node name="Digit4" type="AnimatedSprite2D" parent="Sprites/Digits"]
+position = Vector2(422, 398)
+sprite_frames = SubResource("SpriteFrames_ot1u0")
+
+[node name="Handle" type="Sprite2D" parent="Sprites"]
+position = Vector2(507, 392)
+texture = ExtResource("5_d11yc")
+
+[editable path="Areas/MoveDown"]
+[editable path="Areas/Buttons/IncDigit1"]
+[editable path="Areas/Buttons/IncDigit2"]
+[editable path="Areas/Buttons/IncDigit3"]
+[editable path="Areas/Buttons/IncDigit4"]
+[editable path="Areas/Buttons/DecDigit1"]
+[editable path="Areas/Buttons/DecDigit2"]
+[editable path="Areas/Buttons/DecDigit3"]
+[editable path="Areas/Buttons/DecDigit4"]
+[editable path="Areas/Handle"]
+[editable path="Areas/Crystal"]

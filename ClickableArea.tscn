@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://csx8tjexpc0ne"]
+
+[ext_resource type="Script" uid="uid://bhhmocbk68t2o" path="res://ClickableArea.cs" id="1_yc3gr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yc3gr"]
+
+[node name="ClickableArea" type="Node2D"]
+script = ExtResource("1_yc3gr")
+
+[node name="Area" type="Area2D" parent="."]
+
+[node name="Shape" type="CollisionShape2D" parent="Area"]
+shape = SubResource("RectangleShape2D_yc3gr")

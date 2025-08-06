@@ -1,0 +1,210 @@
+[gd_scene load_steps=32 format=3 uid="uid://ba28r3bp15wbs"]
+
+[ext_resource type="Script" uid="uid://d3v5j5tcnexd4" path="res://RoomAttic.cs" id="1_lxdgg"]
+[ext_resource type="Texture2D" uid="uid://eh46e4dh0vbe" path="res://rooms/RoomAttic.png" id="2_ov0pn"]
+[ext_resource type="PackedScene" uid="uid://csx8tjexpc0ne" path="res://ClickableArea.tscn" id="3_ov0pn"]
+[ext_resource type="Texture2D" uid="uid://db2yxjrcgsxkf" path="res://rooms/RoomAtticCurtain.png" id="4_rn5br"]
+[ext_resource type="Texture2D" uid="uid://dqd7q7vwekbt8" path="res://rooms/RoomAtticLightBeam.png" id="5_3p21d"]
+[ext_resource type="Texture2D" uid="uid://c8pnas7le2aab" path="res://rooms/RoomAtticDark.png" id="6_nb5r6"]
+[ext_resource type="Texture2D" uid="uid://d38sx8tlne8r8" path="res://rooms/RoomAtticBoxClosed.png" id="7_nb5r6"]
+[ext_resource type="Texture2D" uid="uid://b6ug7uv8gsslx" path="res://rooms/RoomAtticLightBeamFloor.png" id="8_0uk45"]
+[ext_resource type="Texture2D" uid="uid://8hiahwaaq5t0" path="res://rooms/RoomAtticMatches.png" id="8_cwu40"]
+[ext_resource type="Texture2D" uid="uid://dxlgib18uefeo" path="res://rooms/RoomAtticBoxOpen.png" id="8_jr6wb"]
+[ext_resource type="Texture2D" uid="uid://cj8liga07ph5e" path="res://rooms/RoomAtticBulb.png" id="9_0nkgd"]
+[ext_resource type="Texture2D" uid="uid://c32lnmx7adfi5" path="res://rooms/RoomAtticLamp.png" id="9_8feam"]
+[ext_resource type="Texture2D" uid="uid://bedu30fkggrv5" path="res://resources/numbers_attic.png" id="10_cwu40"]
+[ext_resource type="Texture2D" uid="uid://dklcle05pth0y" path="res://rooms/RoomAtticUvGlow.png" id="10_n6ail"]
+[ext_resource type="Texture2D" uid="uid://drjla8q1g82gv" path="res://rooms/RoomAtticSplat.png" id="12_10wx5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yyv2y"]
+size = Vector2(266, 61)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ov0pn"]
+size = Vector2(95, 168)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_nb5r6"]
+points = PackedVector2Array(601, 584, 691, 603, 692, 651, 624, 700, 516, 653, 517, 602)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rn5br"]
+size = Vector2(163, 178)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jr6wb"]
+size = Vector2(119, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkvxf"]
+atlas = ExtResource("10_cwu40")
+region = Rect2(0, 0, 30, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6ail"]
+atlas = ExtResource("10_cwu40")
+region = Rect2(30, 0, 30, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10wx5"]
+atlas = ExtResource("10_cwu40")
+region = Rect2(60, 0, 30, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0uk45"]
+atlas = ExtResource("10_cwu40")
+region = Rect2(90, 0, 30, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8feam"]
+atlas = ExtResource("10_cwu40")
+region = Rect2(120, 0, 30, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nkgd"]
+atlas = ExtResource("10_cwu40")
+region = Rect2(150, 0, 30, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fth14"]
+atlas = ExtResource("10_cwu40")
+region = Rect2(180, 0, 30, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0u0ia"]
+atlas = ExtResource("10_cwu40")
+region = Rect2(210, 0, 30, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gc8b6"]
+atlas = ExtResource("10_cwu40")
+region = Rect2(240, 0, 30, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rm70c"]
+atlas = ExtResource("10_cwu40")
+region = Rect2(270, 0, 30, 60)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hksrb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkvxf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6ail")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_10wx5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0uk45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8feam")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0nkgd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fth14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0u0ia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gc8b6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rm70c")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_lxdgg")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(360, 360)
+texture = ExtResource("2_ov0pn")
+
+[node name="Areas" type="Node2D" parent="."]
+
+[node name="MoveDown" parent="Areas" instance=ExtResource("3_ov0pn")]
+
+[node name="Shape" parent="Areas/MoveDown/Area" index="0"]
+position = Vector2(336, 689.5)
+shape = SubResource("RectangleShape2D_yyv2y")
+
+[node name="Lamp" parent="Areas" instance=ExtResource("3_ov0pn")]
+
+[node name="Shape" parent="Areas/Lamp/Area" index="0"]
+position = Vector2(65.5, 629)
+shape = SubResource("RectangleShape2D_ov0pn")
+
+[node name="Box" parent="Areas" instance=ExtResource("3_ov0pn")]
+
+[node name="Shape" parent="Areas/Box/Area" index="0"]
+shape = SubResource("ConvexPolygonShape2D_nb5r6")
+
+[node name="Window" parent="Areas" instance=ExtResource("3_ov0pn")]
+
+[node name="Shape" parent="Areas/Window/Area" index="0"]
+position = Vector2(372.5, 263)
+shape = SubResource("RectangleShape2D_rn5br")
+
+[node name="Matches" parent="Areas" instance=ExtResource("3_ov0pn")]
+
+[node name="Shape" parent="Areas/Matches/Area" index="0"]
+position = Vector2(612.5, 642.5)
+shape = SubResource("RectangleShape2D_jr6wb")
+
+[node name="Sprites" type="Node2D" parent="."]
+
+[node name="Curtain" type="Sprite2D" parent="Sprites"]
+position = Vector2(381, 276)
+texture = ExtResource("4_rn5br")
+
+[node name="BoxOpen" type="Sprite2D" parent="Sprites"]
+position = Vector2(607, 617)
+texture = ExtResource("8_jr6wb")
+
+[node name="Matches" type="Sprite2D" parent="Sprites"]
+position = Vector2(612, 643)
+texture = ExtResource("8_cwu40")
+
+[node name="BoxClosed" type="Sprite2D" parent="Sprites"]
+position = Vector2(604, 641)
+texture = ExtResource("7_nb5r6")
+
+[node name="Dark" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("6_nb5r6")
+
+[node name="LightBeamFloor" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("8_0uk45")
+
+[node name="Bulb" type="Sprite2D" parent="Sprites"]
+position = Vector2(72, 571)
+texture = ExtResource("9_0nkgd")
+
+[node name="Lamp" type="Sprite2D" parent="Sprites"]
+position = Vector2(80, 627)
+texture = ExtResource("9_8feam")
+
+[node name="LightBeam" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("5_3p21d")
+
+[node name="UvGlow" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("10_n6ail")
+
+[node name="Digit1" type="AnimatedSprite2D" parent="Sprites"]
+position = Vector2(133, 420)
+rotation = 0.0698132
+sprite_frames = SubResource("SpriteFrames_hksrb")
+
+[node name="Digit2" type="AnimatedSprite2D" parent="Sprites"]
+position = Vector2(164, 426)
+rotation = -0.10472
+sprite_frames = SubResource("SpriteFrames_hksrb")
+
+[node name="Splat" type="Sprite2D" parent="Sprites"]
+position = Vector2(360, 360)
+texture = ExtResource("12_10wx5")
+
+[editable path="Areas/MoveDown"]
+[editable path="Areas/Lamp"]
+[editable path="Areas/Box"]
+[editable path="Areas/Window"]
+[editable path="Areas/Matches"]

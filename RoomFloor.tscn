@@ -1,0 +1,171 @@
+[gd_scene load_steps=16 format=3 uid="uid://bgabb3o37sm0b"]
+
+[ext_resource type="Script" uid="uid://d1w2ro4afky0l" path="res://RoomFloor.cs" id="1_x3ncu"]
+[ext_resource type="Texture2D" uid="uid://be5tg7ulf4ri3" path="res://rooms/RoomFloor.png" id="2_kvo46"]
+[ext_resource type="PackedScene" uid="uid://csx8tjexpc0ne" path="res://ClickableArea.tscn" id="3_h25d1"]
+[ext_resource type="Texture2D" uid="uid://h4y3lgur0t0w" path="res://rooms/RoomFloorBoat.png" id="3_s3dw2"]
+[ext_resource type="Texture2D" uid="uid://i4asopax7v6q" path="res://rooms/RoomFloorDrainInterior.png" id="4_g756j"]
+[ext_resource type="Texture2D" uid="uid://07so82bp8ng2" path="res://rooms/RoomFloorKey.png" id="4_h25d1"]
+[ext_resource type="Texture2D" uid="uid://b6e1k5ol5rkta" path="res://rooms/RoomFloorDrainCoverBack.png" id="5_3rhcr"]
+[ext_resource type="Texture2D" uid="uid://cy8jvx2tf5wgq" path="res://rooms/RoomFloorWater.png" id="5_rj2fk"]
+[ext_resource type="Texture2D" uid="uid://dnjpvrsjgr1i7" path="res://rooms/RoomFloorDrainCoverFront.png" id="9_rj2fk"]
+
+[sub_resource type="Animation" id="Animation_t8a1w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(367.5, 440.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Key:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(328.5, 348.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Water:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(373, 558)]
+}
+
+[sub_resource type="Animation" id="Animation_rj2fk"]
+resource_name = "rise"
+length = 2.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(367.5, 440.5), Vector2(367.5, 272.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Key:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(328.5, 348.5), Vector2(328.5, 180.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Water:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(373, 558), Vector2(373, 390)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t8a1w"]
+_data = {
+&"RESET": SubResource("Animation_t8a1w"),
+&"raiseWater": SubResource("Animation_rj2fk")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h25d1"]
+size = Vector2(720, 100)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3rhcr"]
+radius = 216.013
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rj2fk"]
+size = Vector2(72, 94)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_x3ncu")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(360, 360)
+texture = ExtResource("2_kvo46")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Sprites/Boat")
+libraries = {
+&"": SubResource("AnimationLibrary_t8a1w")
+}
+
+[node name="Areas" type="Node2D" parent="."]
+
+[node name="MoveUp" parent="Areas" instance=ExtResource("3_h25d1")]
+
+[node name="Shape" parent="Areas/MoveUp/Area" index="0"]
+position = Vector2(360, 50)
+shape = SubResource("RectangleShape2D_h25d1")
+
+[node name="Drain" parent="Areas" instance=ExtResource("3_h25d1")]
+
+[node name="Shape" parent="Areas/Drain/Area" index="0"]
+position = Vector2(370, 379)
+scale = Vector2(1, 0.85)
+shape = SubResource("CircleShape2D_3rhcr")
+
+[node name="Key" parent="Areas" instance=ExtResource("3_h25d1")]
+
+[node name="Shape" parent="Areas/Key/Area" index="0"]
+position = Vector2(329, 179)
+shape = SubResource("RectangleShape2D_rj2fk")
+
+[node name="Sprites" type="Node2D" parent="."]
+
+[node name="DrainInterior" type="Sprite2D" parent="Sprites"]
+z_index = -1
+position = Vector2(370, 382)
+texture = ExtResource("4_g756j")
+
+[node name="Water" type="Sprite2D" parent="Sprites"]
+z_index = -1
+position = Vector2(373, 558)
+texture = ExtResource("5_rj2fk")
+
+[node name="DrainCover" type="Sprite2D" parent="Sprites"]
+position = Vector2(370, 382)
+texture = ExtResource("5_3rhcr")
+
+[node name="Boat" type="Sprite2D" parent="Sprites"]
+position = Vector2(367.5, 440.5)
+texture = ExtResource("3_s3dw2")
+
+[node name="Key" type="Sprite2D" parent="Sprites"]
+position = Vector2(328.5, 348.5)
+texture = ExtResource("4_h25d1")
+
+[node name="DrainCoverFront" type="Sprite2D" parent="Sprites"]
+position = Vector2(370, 382)
+texture = ExtResource("9_rj2fk")
+
+[editable path="Areas/MoveUp"]
+[editable path="Areas/Drain"]
+[editable path="Areas/Key"]
